@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundScope · Mutual fund comparison</title>
+<script>try{if(localStorage.getItem('fundscope-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<style>@@style.css@@</style></head>
+<body>
+<div class="ticker"><div class="wrap" id="tape"></div></div><header><div class="wrap bar"><strong class="word"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="var(--green)" d="M1 27V16l6-4v15zm10 0V10l6-4v21zm10 0V5l6-4v26z"/></svg>FundScope</strong>
+<nav><a href="#overview">Overview</a><a href="#returns">Returns</a><a href="#risk">Risk</a><a href="#details">Details</a></nav>
+<div class="exports"><button id="method">Guide</button><div class="switch theme" aria-label="Colour theme"><button id="dayMode">&#9788; Light</button><button id="nightMode">&#9790; Dark</button></div></div></div></header>
+<main class="wrap" id="overview">
+<div class="bar heading"><div><h1>Fund comparison</h1><p>Direct growth &nbsp; &middot; &nbsp; INR</p></div>
+<div class="exports"><button id="csv">↓ CSV</button><button id="pdf">Print / PDF</button></div></div>
+<form id="setup" class="panel">
+<div id="funds"></div>
+<div class="controls">
+<fieldset><legend>Investment</legend><div class="switch"><button type="button" id="sip" aria-pressed="true">Monthly SIP</button><button type="button" id="lump" aria-pressed="false">Lump sum</button></div></fieldset>
+<label><span id="amountLabel">Monthly amount</span><span class="input">₹<input id="amount" type="number" min="1" max="1000000000" step="1" value="10000" required></span></label>
+<label id="stepBox">Annual increase<span class="input"><input id="step" type="number" min="0" max="20" step="1" value="0" required>%</span></label>
+<label>From<input type="date" required id="start" value="2017-01-01"></label>
+<label>To<input type="date" required id="end" value="2026-12-31"></label>
+<button class="primary">Compare</button>
+</div>
+<div class="bar bottom"><label class="check"><input id="bench" type="checkbox" checked> NIFTY Midcap 150 TRI</label>
+<div id="periods" class="tabs" aria-label="Period"></div></div>
+<div id="hint" aria-live="polite"></div>
+</form>
+<div id="error" role="alert"></div>
+<div id="output">
+<section class="market"><div class="bar markethead"><h2>Fund performance</h2><div class="tabs" id="windows"></div></div><div id="minis"></div>
+<div class="bar markethead"><h2>Investment results</h2><small id="asof"></small></div>
+<div class="scroll" id="leaderboard"></div></section>
+<section class="panel hero">
+<div class="plot"><div class="bar"><h2>Investment growth</h2><div class="tabs" id="views"></div></div>
+<p id="range"></p><div id="growth"></div>
+<div class="bar tools"><span id="guide">Move over the chart or tap to inspect a date.</span><button class="link" id="reset" hidden>Reset zoom</button></div></div>
+<aside><div class="bar"><h3>Ending value</h3><small>Annual return</small></div><div id="ranking"></div><div id="paid" class="bar"></div></aside>
+</section>
+<div id="findings"></div>
+<section id="details" class="panel"><h2>Performance details</h2><p>Best results among the selected funds are underlined.</p><div class="scroll" id="table"></div></section>
+<div class="pair" id="returns"><section class="panel"><h2>Annualised returns</h2><p>Fund growth over periods ending on the last shared date.</p><div id="bars"></div></section>
+<section class="panel"><h2>Capital and profit</h2><p>Contributions and gains, or the amount lost.</p><div id="profits"></div></section></div>
+<section class="panel"><h2>Calendar year returns</h2><p>Complete years only. Each cell shows the change in NAV.</p><div class="scroll" id="heat"></div></section>
+<section id="risk" class="panel"><h2>Falls from previous highs</h2><p>Zero marks a high. A fall of 20% means ₹100 at the peak was worth ₹80.</p><div id="loss"></div></section>
+<section class="panel"><div class="bar"><h2>Returns by purchase date</h2><div class="tabs" id="holds"></div></div><p id="timingText"></p><div id="timing"></div><div id="odds"></div></section>
+<footer>Sources &nbsp; AMFI · NSE Indices &nbsp; / &nbsp; Snapshot through December 2026. For education only. This is not investment advice. Historical results do not predict future returns.</footer>
+</div></main>
+<dialog id="help"><form method="dialog"><button style="float:right">Close</button></form><h2>Reading the comparison</h2>
+<p>Choose up to four funds. All investments use the same available dates. The benchmark includes reinvested dividends and is available for mid-cap comparisons only.</p>
+<p>Monthly SIP buys units on the selected day each month, moving forward to the next shared date if needed. No deposit is made on the final date. Annual increases start with payment 13.</p>
+<p>Annual return accounts for when each payment was made (XIRR). For a lump sum it is the compound annual growth rate. Short periods can produce extreme annualised figures.</p>
+<p>NAV is the price of a unit. Compare percentage growth to see performance. Falls and recovery use unit prices so new deposits cannot hide a decline. Recovery runs from the lowest point to the old high.</p>
+<p>Figures exclude taxes, loads and execution delays. Fund categories may have changed. The index is a hypothetical comparison. L means lakh and Cr means crore.</p></dialog>
+<noscript>Enable JavaScript to compare funds.</noscript>
+<script id="snapshot" type="application/json">@@data@@</script>
+<script>@@engine.js@@</script><script>@@export.js@@</script><script>@@app.js@@</script>
+</body></html>
